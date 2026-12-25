@@ -1,0 +1,6 @@
+[Adaptive sync only for games and Moonlight]
+Description=Adaptive sync only for games and Moonlight
+adaptivesync=false
+adaptivesyncrule=2
+wmclass=^(?!(?i:steam_app_|steam_proton|gamescope|(com[.]moonlight_stream[.])?moonlight|.*[.]exe$|.*dolphin-emu|.*azahar|.*retroarch|minecraft))
+wmclassmatch=3
