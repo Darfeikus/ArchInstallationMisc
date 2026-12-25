@@ -1,0 +1,28 @@
+--- a/TasksModel.qml
++++ b/TasksModel.qml
+@@ -1,4 +1,5 @@
+ import QtQuick
++import org.kde.kwindowsystem
+ import org.kde.taskmanager as TaskManager
+ 
+ Item {
+@@ -8,6 +9,8 @@
+     property bool activeExists: false
+     property bool maximizedExists: false
+     property bool fullscreenExists: false
++    // local patch: Peek at Desktop (Meta+D) counts as no fullscreen window
++    readonly property bool fullscreenActive: fullscreenExists && !KWindowSystem.showingDesktop
+     property bool visibleExists: false
+     property var abstractTasksModel: TaskManager.AbstractTasksModel
+     property var isMaximized: abstractTasksModel.IsMaximized
+--- a/main.qml
++++ b/main.qml
+@@ -73,7 +73,7 @@
+     property int animationDuration: plasmoid.configuration.animationDuration
+     property int animationEasingType: Easing.OutCubic
+     property var panelState: {
+-        "fullscreenWindow": tasksModel.fullscreenExists,
++        "fullscreenWindow": tasksModel.fullscreenActive,
+         "maximized": tasksModel.maximizedExists,
+         "visibleWindows": tasksModel.visibleExists,
+         "touchingWindow": panelElement && panelElement.touchingWindow,
